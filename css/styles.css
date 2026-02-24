@@ -1,0 +1,135 @@
+/* Benson Home Solutions Portal - Welcome to Gumloop Edition */
+
+:root {
+    --primary: #2563eb;
+    --secondary: #f59e0b;
+    --gradient-start: #667eea;
+    --gradient-end: #764ba2;
+    --surface: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --radius: 12px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+    --primary: #60a5fa;
+    --secondary: #fbbf24;
+    --gradient-start: #3730a3;
+    --gradient-end: #1e1b4b;
+    --surface: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    min-height: 100vh;
+    color: var(--text-primary);
+    transition: background 0.5s ease;
+}
+
+.welcome-container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+.logo-section { text-align: center; margin-bottom: 2rem; }
+.logo {
+    width: 80px; height: 80px; margin: 0 auto 1rem;
+    background: var(--surface); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-lg);
+}
+.house-icon { width: 50px; height: 50px; color: var(--primary); }
+.company-name { font-size: 2rem; font-weight: 700; color: white; margin-bottom: 0.25rem; }
+.tagline { color: rgba(255,255,255,0.9); font-size: 1.1rem; }
+
+.welcome-banner { text-align: center; margin-bottom: 3rem; }
+.gumloop-badge {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: var(--surface); padding: 1rem 2rem;
+    border-radius: 50px; box-shadow: var(--shadow-lg); margin-bottom: 1rem;
+}
+.gumloop-badge .text {
+    font-size: 1.5rem; font-weight: 600;
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.sparkle { font-size: 1.5rem; animation: sparkle 2s ease-in-out infinite; }
+@keyframes sparkle {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+.portal-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; margin-bottom: 3rem;
+}
+
+.portal-card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 2rem; text-align: center; text-decoration: none;
+    color: var(--text-primary); box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 2px solid transparent;
+}
+.portal-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--primary); }
+.card-icon { font-size: 3rem; margin-bottom: 1rem; }
+.portal-card h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
+.portal-card p { color: var(--text-secondary); font-size: 0.95rem; }
+
+.login-section {
+    text-align: center; margin: 2rem 0; padding: 1.5rem;
+    background: var(--surface); border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.login-section p { color: var(--text-secondary); margin-bottom: 1rem; }
+.login-btn {
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    color: white; border: none; padding: 0.75rem 2rem;
+    border-radius: 50px; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: transform 0.3s ease;
+}
+.login-btn:hover { transform: translateY(-2px); }
+
+.contact-section {
+    text-align: center; margin-bottom: 2rem; padding: 1.5rem;
+    background: rgba(255,255,255,0.1); border-radius: var(--radius);
+}
+.contact-section p { color: white; }
+.contact-section a { color: #fbbf24; text-decoration: none; font-weight: 500; }
+
+.portal-footer {
+    text-align: center; padding: 2rem;
+    color: rgba(255,255,255,0.7); border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Dark Mode Toggle */
+.theme-toggle { position: fixed; top: 20px; right: 20px; z-index: 1000; }
+.theme-toggle-btn {
+    background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50px; padding: 10px 16px; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; font-size: 14px;
+    color: white; backdrop-filter: blur(10px); transition: all 0.3s ease;
+}
+.theme-toggle-btn:hover { background: rgba(255,255,255,0.3); transform: scale(1.05); }
+
+/* Notification */
+.portal-notification {
+    position: fixed; top: 80px; right: 20px; padding: 1rem 1.5rem;
+    background: var(--surface); color: var(--text-primary);
+    border-radius: 12px; box-shadow: var(--shadow-lg);
+    display: flex; align-items: center; gap: 0.75rem; z-index: 999;
+    animation: slideIn 0.3s ease-out; border-left: 4px solid var(--primary);
+}
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(100px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 768px) {
+    .portal-grid { grid-template-columns: 1fr; }
+    .company-name { font-size: 1.5rem; }
+}
