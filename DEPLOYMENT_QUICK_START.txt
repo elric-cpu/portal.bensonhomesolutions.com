@@ -1,0 +1,178 @@
+
+╔════════════════════════════════════════════════════════════════╗
+║     HOSTINGER DEPLOYMENT CREDENTIAL SETUP - COMPLETE GUIDE     ║
+╚════════════════════════════════════════════════════════════════╝
+
+📋 FILES CREATED:
+   ✅ .github/workflows/deploy.yml          (Auto-detects FTP/SSH)
+   ✅ .github/workflows/deploy-ftp.yml      (FTP-only workflow)
+   ✅ .github/workflows/deploy-ssh.yml      (SSH-only workflow)
+   ✅ DEPLOYMENT.md                        (Complete setup guide)
+   ✅ generate-ssh-key.sh                  (SSH key helper script)
+
+═══════════════════════════════════════════════════════════════
+
+🚀 RECOMMENDED: SSH/SFTP DEPLOYMENT (Most Secure)
+
+STEP 1: Generate SSH Key (ON YOUR LOCAL MACHINE)
+─────────────────────────────────────────────────
+Download and run the script:
+  ./generate-ssh-key.sh
+
+Or manually:
+  ssh-keygen -t ed25519 -C "github-actions-deploy" -f ~/.ssh/hostinger_deploy
+
+STEP 2: Add Public Key to Hostinger
+────────────────────────────────────
+1. Copy contents of ~/.ssh/hostinger_deploy.pub
+2. Go to Hostinger hPanel → Advanced → SSH Access
+3. Click "Add SSH Key"
+4. Paste the public key
+5. Note your SSH server IP and port
+
+STEP 3: Add Secrets to GitHub
+─────────────────────────────
+Go to: GitHub → Repository → Settings → Secrets → Actions
+
+Add these 5 secrets:
+┌────────────────────────┬─────────────────────────────────────┐
+│ HOSTINGER_SSH_SERVER   │ Your server IP (e.g., 192.168.1.100)│
+│ HOSTINGER_SSH_USERNAME │ Your username (e.g., u123456789)    │
+│ HOSTINGER_SSH_KEY      │ FULL private key content            │
+│ HOSTINGER_SSH_PORT     │ 22 (or your custom port)            │
+│ HOSTINGER_SSH_PATH     │ /home/USERNAME/public_html/portal/  │
+└────────────────────────┴─────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════
+
+🔑 ALTERNATIVE: FTP DEPLOYMENT (Easier Setup)
+
+STEP 1: Get FTP Credentials from Hostinger
+───────────────────────────────────────────
+1. Go to Hostinger hPanel → Files → FTP Accounts
+2. Note down:
+   • FTP Server (e.g., ftp.bensonhomesolutions.com)
+   • FTP Username (e.g., u123456789)
+   • FTP Password
+
+STEP 2: Create Directory
+────────────────────────
+1. Go to hPanel → Files → File Manager
+2. Navigate to public_html/
+3. Create folder: portal
+4. Set permissions: 755
+
+STEP 3: Add Secrets to GitHub
+─────────────────────────────
+Go to: GitHub → Repository → Settings → Secrets → Actions
+
+Add these 4 secrets:
+┌────────────────────────┬─────────────────────────────────────┐
+│ HOSTINGER_FTP_SERVER   │ ftp.bensonhomesolutions.com         │
+│ HOSTINGER_FTP_USERNAME │ u123456789                          │
+│ HOSTINGER_FTP_PASSWORD │ Your FTP password                   │
+│ HOSTINGER_FTP_PATH     │ /public_html/portal/                │
+└────────────────────────┴─────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════
+
+✅ VERIFYING YOUR SETUP
+
+Run these commands to verify:
+
+# Check SSH connection (if using SSH)
+ssh -i ~/.ssh/hostinger_deploy -p PORT USERNAME@SERVER
+
+# Check FTP connection (if using FTP)
+ftp HOSTINGER_FTP_SERVER
+# Then login with your credentials
+
+═══════════════════════════════════════════════════════════════
+
+🧪 TEST DEPLOYMENT
+
+1. Go to GitHub → Actions → Deploy to Hostinger
+2. Click "Run workflow"
+3. Select method (or use "auto")
+4. Click "Run workflow"
+5. Check the logs for success message
+
+═══════════════════════════════════════════════════════════════
+
+📁 UPDATED FILE STRUCTURE
+
+portal/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml              ✅ (lint/validate)
+│       ├── deploy.yml          ✅ (auto FTP/SSH)
+│       ├── deploy-ftp.yml      ✅ (FTP only)
+│       └── deploy-ssh.yml      ✅ (SSH only)
+├── css/
+│   └── styles.css              ✅ (with animations)
+├── js/
+│   └── app.js                  ✅ (theme manager)
+├── DEPLOYMENT.md               ✅ (this guide)
+├── SETUP.md                    ✅ (general setup)
+├── generate-ssh-key.sh         ✅ (SSH helper)
+├── index.html                  ✅ (portal page)
+├── lighthouserc.js             ✅ (performance testing)
+├── package.json                ✅ (project metadata)
+└── README.md                   ✅ (project docs)
+
+═══════════════════════════════════════════════════════════════
+
+🔒 SECURITY CHECKLIST
+
+Before deploying:
+☐ Repository is private
+☐ No credentials committed to git
+☐ SSH key is dedicated (not personal key)
+☐ Private key has proper permissions (600)
+☐ Directory permissions set to 755 on server
+☐ 2FA enabled on GitHub account
+
+═══════════════════════════════════════════════════════════════
+
+🆘 TROUBLESHOOTING
+
+Connection Refused:
+  → Check server address and port
+  → Verify SSH/FTP enabled in Hostinger
+  → Check firewall settings
+
+Permission Denied:
+  → Verify SSH key added to Hostinger
+  → Check username is correct
+  → Try different port (22, 65002, etc.)
+
+Authentication Failed:
+  → Regenerate SSH key
+  → Reset FTP password
+  → Check credentials in GitHub secrets
+
+Files Not Updating:
+  → Clear browser cache (Ctrl+Shift+R)
+  → Check Hostinger File Manager
+  → Verify deployment path is correct
+
+═══════════════════════════════════════════════════════════════
+
+📞 SUPPORT
+
+Documentation: DEPLOYMENT.md (in portal folder)
+Hostinger Support: https://support.hostinger.com/
+GitHub Actions Docs: https://docs.github.com/en/actions
+
+═══════════════════════════════════════════════════════════════
+
+✨ NEXT STEPS:
+
+1. Choose FTP or SSH deployment method
+2. Add the required secrets to GitHub
+3. Test deployment with manual trigger
+4. Push to main branch to trigger automatic deployment
+5. Access your portal at:
+   https://portal.bensonhomesolutions.com
+
+═══════════════════════════════════════════════════════════════

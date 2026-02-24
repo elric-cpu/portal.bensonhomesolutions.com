@@ -1,0 +1,40 @@
+{
+  "name": "benson-home-solutions-portal",
+  "version": "1.0.0",
+  "description": "Benson Home Solutions Portal - Welcome to Gumloop Edition",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve",
+    "dev": "npx serve -l 8000",
+    "lint:html": "htmlhint index.html",
+    "lint:css": "stylelint css/*.css",
+    "lint:js": "eslint js/*.js",
+    "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
+    "test": "echo \"No tests specified\" && exit 0",
+    "build": "echo \"Static site - no build needed\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bensonhomesolutions/portal.git"
+  },
+  "keywords": [
+    "portal",
+    "construction",
+    "remodeling",
+    "oregon",
+    "project-management"
+  ],
+  "author": "Benson Home Solutions <elric@bensonhomesolutions.com>",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/bensonhomesolutions/portal/issues"
+  },
+  "homepage": "https://portal.bensonhomesolutions.com",
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "htmlhint": "^1.1.4",
+    "serve": "^14.2.1",
+    "stylelint": "^16.2.1",
+    "stylelint-config-standard": "^36.0.0"
+  }
+}

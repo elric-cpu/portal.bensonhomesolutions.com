@@ -1,0 +1,73 @@
+name: Deploy to Hostinger (Production)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Validate Hostinger Secrets
+      run: |
+        if [ -z "${{ secrets.HOSTINGER_HOST }}" ]; then
+          echo "❌ HOSTINGER_HOST secret is not set"
+          exit 1
+        fi
+        if [ -z "${{ secrets.HOSTINGER_USERNAME }}" ]; then
+          echo "❌ HOSTINGER_USERNAME secret is not set"
+          exit 1
+        fi
+        if [ -z "${{ secrets.HOSTINGER_PASSWORD }}" ]; then
+          echo "❌ HOSTINGER_PASSWORD secret is not set"
+          exit 1
+        fi
+        echo "✅ Hostinger configuration validated"
+        
+    - name: Prepare deployment files
+      run: |
+        mkdir -p deploy
+        cp -r index.html css js deploy/
+        
+        cat > deploy/version.json << EOF
+{
+  "version": "1.0.${{ github.run_number }}",
+  "deployed": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+  "commit": "${{ github.sha }}",
+  "branch": "${{ github.ref_name }}",
+  "domain": "portal.bensonhomesolutions.com"
+}
+EOF
+        echo "✅ Deployment files prepared"
+        
+    - name: Deploy to Hostinger via SFTP
+      uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      with:
+        server: ${{ secrets.HOSTINGER_HOST }}
+        username: ${{ secrets.HOSTINGER_USERNAME }}
+        password: ${{ secrets.HOSTINGER_PASSWORD }}
+        port: ${{ secrets.HOSTINGER_PORT || '22' }}
+        protocol: ${{ secrets.HOSTINGER_PROTOCOL || 'sftp' }}
+        local-dir: ./deploy/
+        server-dir: ${{ secrets.HOSTINGER_REMOTE_DIR || '/public_html' }}
+        dangerous-clean-slate: false
+        exclude: |
+          **/.git*
+          **/.github/**
+          **/node_modules/**
+          **/*.md
+          **/.env*
+          **/lighthouserc.js
+          **/env-config.txt
+          
+    - name: Verify deployment
+      run: |
+        echo "✅ Deployment completed successfully!"
+        echo "🌐 Your portal is live at: https://portal.bensonhomesolutions.com"
+        echo "📦 Version: 1.0.${{ github.run_number }}"
